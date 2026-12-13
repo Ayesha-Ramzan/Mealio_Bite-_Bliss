@@ -2,6 +2,10 @@
 
 A halal Pakistani food & seafood delivery landing page — biryani, karahi, nihari, seekh kebab, Karachi seafood and fast food, delivered hot in 30 minutes.
 
+## Preview
+
+![Mealio Bite Bliss food delivery website on desktop and mobile](docs/images/project-preview.jpg)
+
 Demo:
 
 https://github.com/user-attachments/assets/347fdf1b-da34-463b-acd7-2d2d79ca575b
