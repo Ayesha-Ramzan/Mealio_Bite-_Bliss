@@ -1,6 +1,6 @@
-import { useState } from "react";
+import type { FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Search, MapPin, Star, Clock, Bike, ShieldCheck, Smartphone, ArrowRight, X, MessageCircle } from "lucide-react";
+import { Search, MapPin, Star, Clock, Bike, ShieldCheck, ArrowRight, MessageCircle } from "lucide-react";
 
 import heroFood from "@/assets/pk-hero.jpg";
 import pkBiryani from "@/assets/pk-biryani.jpg";
@@ -38,12 +38,12 @@ function waLink(text: string) {
 }
 
 const categories = [
-  { name: "Biryani", img: pkBiryani },
-  { name: "Karahi", img: pkKarahi },
-  { name: "BBQ & Kebab", img: pkSeekh },
-  { name: "Seafood", img: pkFish },
-  { name: "Fast Food", img: pkZinger },
-  { name: "Mithai", img: pkDessert },
+  { name: "Biryani", target: "desi-menu", img: pkBiryani },
+  { name: "Karahi", target: "desi-menu", img: pkKarahi },
+  { name: "BBQ & Kebab", target: "bbq-menu", img: pkSeekh },
+  { name: "Seafood", target: "seafood-menu", img: pkFish },
+  { name: "Fast Food", target: "fast-food-menu", img: pkZinger },
+  { name: "Mithai", target: "sweets-menu", img: pkDessert },
 ];
 
 const restaurants = [
@@ -62,6 +62,7 @@ const dishes = [
 
 const menu = [
   {
+    id: "desi-menu",
     section: "Desi Handi & Rice",
     items: [
       { name: "Sindhi Chicken Biryani", desc: "Aromatic basmati, aloo, kachumber raita", price: "Rs 550", img: pkBiryani },
@@ -70,6 +71,7 @@ const menu = [
     ],
   },
   {
+    id: "bbq-menu",
     section: "Charcoal BBQ",
     items: [
       { name: "Chicken Seekh Kebab", desc: "6 pcs, hara masala, imli chutney", price: "Rs 690", img: pkSeekh },
@@ -77,6 +79,7 @@ const menu = [
     ],
   },
   {
+    id: "seafood-menu",
     section: "Karachi Seafood (Halal)",
     items: [
       { name: "Masala Fried Rahu Fish", desc: "Karachi style, lemon & green chutney", price: "Rs 1,200", img: pkFish },
@@ -85,6 +88,7 @@ const menu = [
     ],
   },
   {
+    id: "fast-food-menu",
     section: "Fast Food",
     items: [
       { name: "Zinger Burger", desc: "Crispy fillet, cheese, mayo garlic, fries", price: "Rs 590", img: pkZinger },
@@ -92,6 +96,7 @@ const menu = [
     ],
   },
   {
+    id: "sweets-menu",
     section: "Mithai & Sweets",
     items: [
       { name: "Gulab Jamun & Kheer", desc: "Warm gulab jamun with chilled rice kheer", price: "Rs 320", img: pkDessert },
@@ -100,20 +105,18 @@ const menu = [
 ];
 
 function Index() {
-  const [signInOpen, setSignInOpen] = useState(false);
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">
-      <Header onSignIn={() => setSignInOpen(true)} />
+      <Header />
       <Hero />
       <Categories />
       <Restaurants />
       <PopularDishes />
       <MenuList />
       <HowItWorks />
-      <AppPromo />
+      <MenuPromo />
       <Footer />
       <WhatsAppFab />
-      {signInOpen && <SignInModal onClose={() => setSignInOpen(false)} />}
     </div>
   );
 }
@@ -145,48 +148,6 @@ function WhatsAppFab() {
   );
 }
 
-function SignInModal({ onClose }: { onClose: () => void }) {
-  return (
-    <div className="fixed inset-0 z-[60] grid place-items-center bg-foreground/50 p-4 backdrop-blur-sm" onClick={onClose}>
-      <div
-        className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-elegant)]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-start justify-between">
-          <div>
-            <h3 className="font-display text-2xl font-semibold">Sign in to Mealio_Bite Bliss</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Save your address & reorder in one tap.</p>
-          </div>
-          <button onClick={onClose} aria-label="Close" className="rounded-lg p-1 text-muted-foreground hover:text-foreground">
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-        <form className="mt-6 space-y-3" onSubmit={(e) => e.preventDefault()}>
-          <input
-            type="tel"
-            placeholder="03xx xxxxxxx"
-            className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary"
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary"
-          />
-          <button type="submit" className="w-full rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow">
-            Sign in
-          </button>
-        </form>
-        <div className="mt-4 text-center text-xs text-muted-foreground">
-          Or{" "}
-          <a href={waLink("Hi! I want to order from Mealio_Bite Bliss.")} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
-            order directly on WhatsApp
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function BrandLogo({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`flex flex-col ${compact ? "items-start" : "items-center"}`}>
@@ -200,23 +161,20 @@ function BrandLogo({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function Header({ onSignIn }: { onSignIn: () => void }) {
+function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between px-6 py-2 md:flex-nowrap">
         <a href="#" className="flex items-center">
           <BrandLogo compact />
         </a>
-        <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground md:flex">
+        <nav aria-label="Main" className="order-last flex basis-full flex-wrap items-center justify-between gap-2 pt-2 text-xs font-medium text-muted-foreground md:order-none md:basis-auto md:gap-8 md:pt-0 md:text-sm">
           <a href="#restaurants" className="hover:text-foreground transition-colors">Restaurants</a>
           <a href="#categories" className="hover:text-foreground transition-colors">Cuisines</a>
           <a href="#menu" className="hover:text-foreground transition-colors">Menu</a>
           <a href="#how" className="hover:text-foreground transition-colors">How it works</a>
         </nav>
         <div className="flex items-center gap-3">
-          <button onClick={onSignIn} className="hidden text-sm font-medium text-foreground hover:text-primary md:inline">
-            Sign in
-          </button>
           <OrderNowButton label="Order now" />
         </div>
       </div>
@@ -225,6 +183,26 @@ function Header({ onSignIn }: { onSignIn: () => void }) {
 }
 
 function Hero() {
+  function checkDelivery(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const input = event.currentTarget.elements.namedItem("address");
+    if (!(input instanceof HTMLInputElement)) return;
+
+    const address = input.value.trim();
+    if (!address) {
+      input.setCustomValidity("Enter your delivery address.");
+      input.reportValidity();
+      return;
+    }
+
+    window.open(
+      waLink(`Assalam o Alaikum! Do you deliver to this address? ${address}`),
+      "_blank",
+      "noopener,noreferrer",
+    );
+  }
+
   return (
     <section className="relative overflow-hidden">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 pt-16 pb-24 md:grid-cols-2 md:pt-24 md:pb-32">
@@ -241,23 +219,26 @@ function Hero() {
             and hot zinger burgers — all halal, all fresh, straight to your door.
           </p>
 
-          <form className="mt-8 flex max-w-xl flex-col gap-2 rounded-2xl border border-border bg-card p-2 shadow-[var(--shadow-card)] sm:flex-row" onSubmit={(e) => e.preventDefault()}>
-            <div className="flex flex-1 items-center gap-2 px-3">
+          <form id="delivery-address" className="mt-8 scroll-mt-28 flex max-w-xl flex-col gap-2 rounded-2xl border border-border bg-card p-2 shadow-[var(--shadow-card)] sm:flex-row" onSubmit={checkDelivery}>
+            <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl px-3 focus-within:ring-2 focus-within:ring-primary">
               <MapPin className="h-5 w-5 text-primary" strokeWidth={2.25} />
               <input
                 type="text"
+                name="address"
+                autoComplete="street-address"
+                aria-label="Delivery address"
+                onInput={(event) => event.currentTarget.setCustomValidity("")}
+                required
                 placeholder="Enter your delivery address"
                 className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground"
               />
             </div>
-            <a
-              href={waLink("Hi! Please share the menu — I want to order from Mealio_Bite Bliss.")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="submit"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary-glow"
             >
-              <Search className="h-4 w-4" /> Find food
-            </a>
+              <MessageCircle className="h-4 w-4 shrink-0" /> Check delivery on WhatsApp
+            </button>
           </form>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm text-muted-foreground">
@@ -324,7 +305,7 @@ function FloatingCard({
 
 function Categories() {
   return (
-    <section id="categories" className="border-t border-border bg-[var(--gradient-soft)]">
+    <section id="categories" className="scroll-mt-28 border-t border-border bg-[var(--gradient-soft)]">
       <div className="mx-auto max-w-7xl px-6 py-20">
         <div className="flex items-end justify-between gap-6">
           <div>
@@ -340,7 +321,7 @@ function Categories() {
           {categories.map((c) => (
             <a
               key={c.name}
-              href="#menu"
+              href={`#${c.target}`}
               className="group rounded-2xl border border-border bg-card p-4 text-center shadow-[var(--shadow-card)] transition hover:-translate-y-1 hover:border-primary"
             >
               <div className="mx-auto aspect-square w-24 overflow-hidden rounded-full bg-muted">
@@ -357,7 +338,7 @@ function Categories() {
 
 function Restaurants() {
   return (
-    <section id="restaurants" className="mx-auto max-w-7xl px-6 py-24">
+    <section id="restaurants" className="scroll-mt-28 mx-auto max-w-7xl px-6 py-24">
       <div className="flex items-end justify-between gap-6">
         <div>
           <p className="text-xs font-medium uppercase tracking-widest text-primary-glow">Featured</p>
@@ -450,7 +431,7 @@ function PopularDishes() {
 
 function MenuList() {
   return (
-    <section id="menu" className="mx-auto max-w-5xl px-6 py-24">
+    <section id="menu" className="scroll-mt-28 mx-auto max-w-5xl px-6 py-24">
       <div className="text-center">
         <p className="text-xs font-medium uppercase tracking-widest text-primary-glow">Our menu</p>
         <h2 className="mt-2 font-display text-4xl font-semibold tracking-tight md:text-5xl">Our full menu</h2>
@@ -461,7 +442,7 @@ function MenuList() {
 
       <div className="mt-14 space-y-14">
         {menu.map((group) => (
-          <div key={group.section}>
+          <div key={group.id} id={group.id} className="scroll-mt-28">
             <div className="flex items-center gap-4">
               <h3 className="font-display text-2xl font-semibold text-foreground">{group.section}</h3>
               <span className="h-px flex-1 bg-border" />
@@ -469,20 +450,20 @@ function MenuList() {
 
             <ul className="mt-6 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)]">
               {group.items.map((it) => (
-                <li key={it.name} className="flex items-center gap-4 p-4 transition hover:bg-secondary/60 sm:gap-5 sm:p-5">
+                <li key={it.name} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 p-4 transition hover:bg-secondary/60 min-[432px]:flex min-[432px]:gap-4 sm:gap-5 sm:p-5">
                   <img
                     src={it.img}
                     alt={it.name}
                     width={800}
                     height={800}
                     loading="lazy"
-                    className="h-20 w-20 shrink-0 rounded-xl object-cover sm:h-24 sm:w-24"
+                    className="size-14 shrink-0 rounded-xl object-cover min-[432px]:size-20 sm:size-24"
                   />
                   <div className="min-w-0 flex-1">
                     <h4 className="font-display text-lg font-semibold text-foreground">{it.name}</h4>
                     <p className="mt-1 text-sm text-muted-foreground">{it.desc}</p>
                   </div>
-                  <div className="flex shrink-0 flex-col items-end gap-2">
+                  <div className="col-start-2 flex shrink-0 flex-wrap items-center gap-2 min-[432px]:flex-col min-[432px]:items-end">
                     <span className="font-display text-lg font-semibold text-primary">{it.price}</span>
                     <a
                       href={waLink(`Assalam o Alaikum! Order: ${it.name} — ${it.price}. Please confirm.`)}
@@ -504,14 +485,14 @@ function MenuList() {
 }
 
 const steps = [
-  { icon: <MapPin className="h-6 w-6" />, title: "Set your address", body: "Karachi, Lahore, Islamabad or Rawalpindi — we'll show kitchens that deliver to you." },
+  { icon: <MapPin className="h-6 w-6" />, title: "Check delivery", body: "Share your address on WhatsApp to confirm delivery availability." },
   { icon: <Search className="h-6 w-6" />, title: "Pick your dish", body: "Biryani, karahi, BBQ, seafood or fast food — choose and customise the spice level." },
-  { icon: <Bike className="h-6 w-6" />, title: "Piping hot delivery", body: "Track your rider live. Most orders reach you in under 30 minutes." },
+  { icon: <Bike className="h-6 w-6" />, title: "Piping hot delivery", body: "Ask for an estimated delivery time when you confirm your order." },
 ];
 
 function HowItWorks() {
   return (
-    <section id="how" className="mx-auto max-w-7xl px-6 py-24">
+    <section id="how" className="scroll-mt-28 mx-auto max-w-7xl px-6 py-24">
       <div className="text-center">
         <p className="text-xs font-medium uppercase tracking-widest text-primary-glow">How it works</p>
         <h2 className="mx-auto mt-2 max-w-2xl font-display text-4xl font-semibold tracking-tight md:text-5xl">
@@ -535,7 +516,7 @@ function HowItWorks() {
       <div className="mt-16 grid gap-6 rounded-2xl border border-border bg-[var(--gradient-soft)] p-8 md:grid-cols-3">
         <Promise icon={<ShieldCheck className="h-5 w-5" />} title="100% Halal certified" body="Every kitchen and every cut verified halal." />
         <Promise icon={<Clock className="h-5 w-5" />} title="On time, every time" body="Late delivery? Your order is on us." />
-        <Promise icon={<Bike className="h-5 w-5" />} title="Live rider tracking" body="Know exactly where your food is at every moment." />
+        <Promise icon={<Bike className="h-5 w-5" />} title="Delivery updates" body="Ask for an order update on WhatsApp." />
       </div>
     </section>
   );
@@ -553,7 +534,7 @@ function Promise({ icon, title, body }: { icon: React.ReactNode; title: string; 
   );
 }
 
-function AppPromo() {
+function MenuPromo() {
   return (
     <section id="app" className="mx-auto max-w-7xl px-6 pb-24">
       <div className="relative overflow-hidden rounded-3xl bg-[var(--gradient-hero)] p-10 text-primary-foreground md:p-16">
@@ -562,25 +543,23 @@ function AppPromo() {
 
         <div className="relative grid items-center gap-10 md:grid-cols-2">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-3 py-1 text-xs font-medium">
-              <Smartphone className="h-3.5 w-3.5" /> iOS & Android
-            </div>
-            <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight md:text-5xl">
-              The whole city's kitchen, in your pocket.
+            <h2 className="font-display text-4xl font-semibold tracking-tight md:text-5xl">
+              Explore the full menu
             </h2>
             <p className="mt-4 max-w-md text-primary-foreground/75">
-              Save your favourites, reorder in one tap and unlock app-only deals. Free delivery
-              on your first three orders.
+              Browse Pakistani favourites and place your order on WhatsApp.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <StoreButton label="Download on the" store="App Store" />
-              <StoreButton label="Get it on" store="Google Play" />
-            </div>
+            <a
+              href="#menu"
+              className="mt-8 inline-block rounded-xl border border-primary-foreground/30 bg-primary-foreground/10 px-5 py-3 transition hover:bg-primary-foreground hover:text-primary"
+            >
+              View menu
+            </a>
           </div>
 
           <div className="relative hidden justify-center md:flex">
             <div className="rounded-[2.5rem] border-8 border-primary-foreground/10 bg-card p-2 shadow-[var(--shadow-elegant)]">
-              <img src={pkPrawns} alt="Mealio_Bite Bliss app preview" width={320} height={420} loading="lazy" className="h-[420px] w-[320px] rounded-[2rem] object-cover" />
+              <img src={pkPrawns} alt="Jhinga masala prawns" width={320} height={420} loading="lazy" className="h-[420px] w-[320px] rounded-[2rem] object-cover" />
             </div>
           </div>
         </div>
@@ -589,19 +568,10 @@ function AppPromo() {
   );
 }
 
-function StoreButton({ label, store }: { label: string; store: string }) {
-  return (
-    <button className="rounded-xl border border-primary-foreground/30 bg-primary-foreground/10 px-5 py-3 text-left transition hover:bg-primary-foreground hover:text-primary">
-      <div className="text-[10px] uppercase tracking-widest opacity-70">{label}</div>
-      <div className="font-display text-base font-semibold">{store}</div>
-    </button>
-  );
-}
-
 function Footer() {
   return (
     <footer className="border-t border-border bg-secondary">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-5">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-4">
         <div className="md:col-span-2">
           <a href="#" className="flex items-center">
             <BrandLogo />
@@ -613,9 +583,16 @@ function Footer() {
           <OrderNowButton className="mt-5" />
         </div>
 
-        <FooterCol title="Discover" links={["Biryani", "Karahi & Handi", "Karachi Seafood", "Fast Food"]} />
-        <FooterCol title="Company" links={["About", "Careers", "Franchise", "Halal certification"]} />
-        <FooterCol title="Help" links={["Support", "Partner with us", "Rider jobs", "Privacy"]} />
+        <FooterCol title="Discover" links={[
+          { label: "Biryani", href: "#desi-menu" },
+          { label: "Karahi & Handi", href: "#desi-menu" },
+          { label: "Karachi Seafood", href: "#seafood-menu" },
+          { label: "Fast Food", href: "#fast-food-menu" },
+        ]} />
+        <FooterCol title="Help" links={[
+          { label: "How it works", href: "#how" },
+          { label: "Check delivery", href: "#delivery-address" },
+        ]} />
       </div>
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-6 text-xs text-muted-foreground md:flex-row">
@@ -627,13 +604,13 @@ function Footer() {
   );
 }
 
-function FooterCol({ title, links }: { title: string; links: string[] }) {
+function FooterCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <div>
       <h4 className="font-display text-sm font-semibold text-foreground">{title}</h4>
       <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-        {links.map((l) => (
-          <li key={l}><a href="#menu" className="hover:text-primary transition-colors">{l}</a></li>
+        {links.map(({ label, href }) => (
+          <li key={label}><a href={href} className="hover:text-primary transition-colors">{label}</a></li>
         ))}
       </ul>
     </div>

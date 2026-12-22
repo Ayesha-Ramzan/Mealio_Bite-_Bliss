@@ -18,7 +18,7 @@ The repository ships **two flavours of the same frontend**:
 | **App** | `src/` | React 19 · TanStack Start · Tailwind CSS 4 | Full-stack development, SSR, future features |
 | **Static** | `index.html` | Plain HTML · CSS · JS (single file) | Instant hosting on any static server, zero build step |
 
-Both render the identical landing page and share the same images (`src/assets/`).
+Both render the same landing page and share the same images (`src/assets/`).
 
 ---
 
@@ -29,7 +29,7 @@ Both render the identical landing page and share the same images (`src/assets/`)
 - **Trending dishes** — the most ordered plates this week
 - **Full menu browser** across five sections (Desi Handi & Rice, Charcoal BBQ, Karachi Seafood, Fast Food, Mithai & Sweets)
 - **WhatsApp-first ordering** — every "Order" button opens a pre-filled WhatsApp chat with the dish, price and restaurant
-- **Sign-in dialog**, address search bar, live delivery stats, floating status cards
+- **Delivery check** — opens WhatsApp with the delivery address
 - **Fully responsive** — mobile-first layout that scales up to desktop
 
 ##  Tech stack
@@ -64,7 +64,7 @@ Both render the identical landing page and share the same images (`src/assets/`)
 
 ### Prerequisites
 
-- [Bun](https://bun.sh) (or Node.js 20+ with npm/pnpm)
+- [Bun](https://bun.sh) (or Node.js 22.12+ with npm/pnpm)
 - A WhatsApp number to receive orders on (see [Configuration](#⚙️-configuration))
 
 ### Run the React app
@@ -97,7 +97,9 @@ All ordering happens through WhatsApp. To point the site at your own restaurant 
 
 ##  Deployment
 
-The React app builds to a Nitro output with Cloudflare as the default target (`bun run build`), so it deploys cleanly to Cloudflare Workers/Pages. For the quickest path to production, deploy the static `index.html` — it has zero runtime dependencies beyond the Google Fonts CDN.
+Vercel publishes the static landing page from the repository root. The checked-in `vercel.json` copies `index.html` and `src/assets/` into `dist/` without installing app dependencies.
+
+The React app builds separately with `bun run build` and uses Nitro with Cloudflare as the default target.
 
 
 ---

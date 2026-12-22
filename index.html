@@ -66,7 +66,7 @@
   a { color: inherit; text-decoration: none; }
   input, button { font: inherit; color: inherit; }
   button { background: none; border: 0; padding: 0; cursor: pointer; }
-  body.locked { overflow: hidden; }
+  main section[id], .menu-group, .address-form { scroll-margin-top: 7rem; }
 
   /* shared bits */
   .wrap { max-width: 80rem; margin-inline: auto; padding-inline: 1.5rem; }
@@ -116,7 +116,6 @@
   .btn-md { padding: 0.5rem 1.25rem; font-size: 0.875rem; }
   .btn-sm { padding: 0.375rem 1rem; font-size: 0.75rem; }
   .btn-lg { border-radius: 0.75rem; padding: 0.75rem 1.5rem; font-size: 0.875rem; }
-  .btn-block { width: 100%; border-radius: 0.75rem; padding: 0.75rem 1rem; font-size: 0.875rem; }
 
   /* lucide outlines, inlined so the page has no icon dependency */
   .ic { display: block; width: 1rem; height: 1rem; flex: none; }
@@ -160,15 +159,13 @@
     color: var(--muted-foreground);
   }
 
-  .main-nav { display: none; align-items: center; gap: 2rem; font-size: 0.875rem; font-weight: 500; color: var(--muted-foreground); }
+  .main-nav { display: flex; align-items: center; gap: 2rem; font-size: 0.875rem; font-weight: 500; color: var(--muted-foreground); }
   .main-nav a:hover { color: var(--foreground); }
   .header-actions { display: flex; align-items: center; gap: 0.75rem; }
-  .signin-link { display: none; font-size: 0.875rem; font-weight: 500; }
-  .signin-link:hover { color: var(--primary); }
 
-  @media (min-width: 48rem) {
-    .main-nav { display: flex; }
-    .signin-link { display: inline; }
+  @media (max-width: 47.999rem) {
+    .site-header .bar { height: auto; min-height: 4rem; flex-wrap: wrap; padding-block: 0.5rem; }
+    .main-nav { order: 1; flex-basis: 100%; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; padding-block: 0.5rem 0.25rem; font-size: 0.75rem; }
   }
 
   /* ---------------------------------------------------------------------------
@@ -218,6 +215,7 @@
   .address-field .ic { color: var(--primary); }
   .address-field .ic use { stroke-width: 2.25; }
   .address-field input { width: 100%; padding-block: 0.75rem; background: transparent; border: 0; outline: none; font-size: 0.875rem; }
+  .address-field:focus-within { outline: 2px solid var(--primary); border-radius: 0.75rem; }
   .address-field input::placeholder { color: var(--muted-foreground); }
 
   .hero-stats { margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; column-gap: 2rem; row-gap: 1rem; }
@@ -414,7 +412,7 @@
   .menu-head { text-align: center; }
   .menu-sub { margin: 1rem auto 0; max-width: 36rem; color: var(--muted-foreground); }
 
-  .menu-groups { margin-top: 3.5rem; display: grid; gap: 3.5rem; }
+  .menu-groups { margin-top: 3.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
   .menu-group-head { display: flex; align-items: center; gap: 1rem; }
   .menu-group-head h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
   .menu-group-head .rule { height: 1px; flex: 1; background: var(--border); }
@@ -436,6 +434,12 @@
   .menu-info p { margin-top: 0.25rem; font-size: 0.875rem; color: var(--muted-foreground); }
   .menu-side { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
   .menu-side .price { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; color: var(--primary); }
+
+  @media (max-width: 27rem) {
+    .menu-item { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0.75rem; }
+    .menu-item img { width: 3.5rem; height: 3.5rem; }
+    .menu-side { grid-column: 2; flex-flow: row wrap; align-items: center; }
+  }
 
   @media (min-width: 40rem) {
     .menu-item { gap: 1.25rem; padding: 1.25rem; }
@@ -512,21 +516,11 @@
   .glow-b { bottom: -8rem; left: -4rem; width: 18rem; height: 18rem; background: color-mix(in srgb, var(--primary-glow) 20%, transparent); }
 
   .app-grid { position: relative; display: grid; align-items: center; gap: 2.5rem; }
-  .app-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border: 1px solid color-mix(in srgb, var(--primary-foreground) 20%, transparent);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--primary-foreground) 10%, transparent);
-    padding: 0.25rem 0.75rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-  }
-  .app-shell h2 { margin-top: 1.25rem; font-family: var(--font-display); font-size: 2.25rem; font-weight: 600; letter-spacing: -0.025em; }
+  .app-shell h2 { font-family: var(--font-display); font-size: 2.25rem; font-weight: 600; letter-spacing: -0.025em; }
   .app-copy { margin-top: 1rem; max-width: 28rem; color: color-mix(in srgb, var(--primary-foreground) 75%, transparent); }
-  .store-row { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .store-btn {
+  .promo-link {
+    display: inline-block;
+    margin-top: 2rem;
     border: 1px solid color-mix(in srgb, var(--primary-foreground) 30%, transparent);
     border-radius: 0.75rem;
     background: color-mix(in srgb, var(--primary-foreground) 10%, transparent);
@@ -534,9 +528,7 @@
     text-align: left;
     transition: background-color 0.2s, color 0.2s;
   }
-  .store-btn small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7; }
-  .store-btn strong { font-family: var(--font-display); font-size: 1rem; font-weight: 600; }
-  .store-btn:hover { background: var(--primary-foreground); color: var(--primary); }
+  .promo-link:hover { background: var(--primary-foreground); color: var(--primary); }
 
   .phone { display: none; position: relative; justify-content: center; }
   .phone .frame {
@@ -580,12 +572,12 @@
   }
 
   @media (min-width: 48rem) {
-    .footer-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .footer-brand { grid-column: span 2; }
     .footer-bottom .inner { flex-direction: row; }
   }
 
-  /* floating WhatsApp button + sign-in dialog */
+  /* floating WhatsApp button */
   .wa-fab {
     position: fixed;
     right: 1.5rem;
@@ -607,45 +599,6 @@
   .wa-fab span { display: none; }
   @media (min-width: 40rem) { .wa-fab span { display: inline; } }
 
-  .overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    display: grid;
-    place-items: center;
-    padding: 1rem;
-    background: color-mix(in srgb, var(--foreground) 50%, transparent);
-    backdrop-filter: blur(4px);
-  }
-  .overlay[hidden] { display: none; }
-  .modal {
-    width: 100%;
-    max-width: 24rem;
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    background: var(--card);
-    padding: 1.5rem;
-    box-shadow: var(--shadow-elegant);
-  }
-  .modal-head { display: flex; align-items: flex-start; justify-content: space-between; }
-  .modal-head h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
-  .modal-head p { margin-top: 0.25rem; font-size: 0.875rem; color: var(--muted-foreground); }
-  .modal-close { border-radius: 0.5rem; padding: 0.25rem; color: var(--muted-foreground); }
-  .modal-close:hover { color: var(--foreground); }
-  .modal form { margin-top: 1.5rem; display: grid; gap: 0.75rem; }
-  .modal input {
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    background: var(--background);
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
-    outline: none;
-  }
-  .modal input:focus { border-color: var(--primary); }
-  .modal-foot { margin-top: 1rem; text-align: center; font-size: 0.75rem; color: var(--muted-foreground); }
-  .modal-foot a { font-weight: 600; color: var(--primary); }
-  .modal-foot a:hover { text-decoration: underline; }
   </style>
 </head>
 
@@ -660,9 +613,7 @@
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
   <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
 </svg>
 
 <header class="site-header">
@@ -678,7 +629,6 @@
       <a href="#how">How it works</a>
     </nav>
     <div class="header-actions">
-      <button type="button" class="signin-link" data-signin>Sign in</button>
       <a class="btn btn-md" href="https://wa.me/923001234567?text=Hi!%20I'd%20like%20to%20place%20an%20order%20from%20Mealio_Bite%20Bliss." target="_blank" rel="noopener noreferrer">
         <svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>
         Order now
@@ -699,15 +649,15 @@
           and hot zinger burgers — all halal, all fresh, straight to your door.
         </p>
 
-        <form class="address-form">
+        <form class="address-form" id="delivery-address">
           <div class="address-field">
             <svg class="ic i20" aria-hidden="true"><use href="#i-pin"/></svg>
-            <input type="text" placeholder="Enter your delivery address" aria-label="Delivery address">
+            <input type="text" name="address" autocomplete="street-address" placeholder="Enter your delivery address" aria-label="Delivery address" required>
           </div>
-          <a class="btn btn-lg" href="https://wa.me/923001234567?text=Hi!%20Please%20share%20the%20menu%20%E2%80%94%20I%20want%20to%20order%20from%20Mealio_Bite%20Bliss." target="_blank" rel="noopener noreferrer">
-            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-            Find food
-          </a>
+          <button class="btn btn-lg" type="submit">
+            <svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>
+            Check delivery on WhatsApp
+          </button>
         </form>
 
         <div class="hero-stats">
@@ -762,27 +712,27 @@
       </div>
 
       <div class="cat-grid">
-        <a class="cat-card" href="#menu">
+        <a class="cat-card" href="#desi-menu">
           <span class="thumb"><img src="src/assets/pk-biryani.jpg" alt="Biryani" width="400" height="400" loading="lazy"></span>
           <span class="name">Biryani</span>
         </a>
-        <a class="cat-card" href="#menu">
+        <a class="cat-card" href="#desi-menu">
           <span class="thumb"><img src="src/assets/pk-karahi.jpg" alt="Karahi" width="400" height="400" loading="lazy"></span>
           <span class="name">Karahi</span>
         </a>
-        <a class="cat-card" href="#menu">
+        <a class="cat-card" href="#bbq-menu">
           <span class="thumb"><img src="src/assets/pk-seekh.jpg" alt="BBQ &amp; Kebab" width="400" height="400" loading="lazy"></span>
           <span class="name">BBQ &amp; Kebab</span>
         </a>
-        <a class="cat-card" href="#menu">
+        <a class="cat-card" href="#seafood-menu">
           <span class="thumb"><img src="src/assets/pk-fish.jpg" alt="Seafood" width="400" height="400" loading="lazy"></span>
           <span class="name">Seafood</span>
         </a>
-        <a class="cat-card" href="#menu">
+        <a class="cat-card" href="#fast-food-menu">
           <span class="thumb"><img src="src/assets/pk-zinger.jpg" alt="Fast Food" width="400" height="400" loading="lazy"></span>
           <span class="name">Fast Food</span>
         </a>
-        <a class="cat-card" href="#menu">
+        <a class="cat-card" href="#sweets-menu">
           <span class="thumb"><img src="src/assets/pk-dessert.jpg" alt="Mithai" width="400" height="400" loading="lazy"></span>
           <span class="name">Mithai</span>
         </a>
@@ -948,7 +898,7 @@
       </div>
 
       <div class="menu-groups">
-        <div class="menu-group">
+        <div class="menu-group" id="desi-menu">
           <div class="menu-group-head">
             <h3>Desi Handi &amp; Rice</h3>
             <span class="rule"></span>
@@ -996,7 +946,7 @@
           </ul>
         </div>
 
-        <div class="menu-group">
+        <div class="menu-group" id="bbq-menu">
           <div class="menu-group-head">
             <h3>Charcoal BBQ</h3>
             <span class="rule"></span>
@@ -1031,7 +981,7 @@
           </ul>
         </div>
 
-        <div class="menu-group">
+        <div class="menu-group" id="seafood-menu">
           <div class="menu-group-head">
             <h3>Karachi Seafood (Halal)</h3>
             <span class="rule"></span>
@@ -1079,7 +1029,7 @@
           </ul>
         </div>
 
-        <div class="menu-group">
+        <div class="menu-group" id="fast-food-menu">
           <div class="menu-group-head">
             <h3>Fast Food</h3>
             <span class="rule"></span>
@@ -1114,7 +1064,7 @@
           </ul>
         </div>
 
-        <div class="menu-group">
+        <div class="menu-group" id="sweets-menu">
           <div class="menu-group-head">
             <h3>Mithai &amp; Sweets</h3>
             <span class="rule"></span>
@@ -1150,8 +1100,8 @@
         <div class="step">
           <span class="step-num">1</span>
           <div class="step-icon"><svg class="ic i24" aria-hidden="true"><use href="#i-pin"/></svg></div>
-          <h3>Set your address</h3>
-          <p>Karachi, Lahore, Islamabad or Rawalpindi — we'll show kitchens that deliver to you.</p>
+          <h3>Check delivery</h3>
+          <p>Share your address on WhatsApp to confirm delivery availability.</p>
         </div>
         <div class="step">
           <span class="step-num">2</span>
@@ -1163,7 +1113,7 @@
           <span class="step-num">3</span>
           <div class="step-icon"><svg class="ic i24" aria-hidden="true"><use href="#i-bike"/></svg></div>
           <h3>Piping hot delivery</h3>
-          <p>Track your rider live. Most orders reach you in under 30 minutes.</p>
+          <p>Ask for an estimated delivery time when you confirm your order.</p>
         </div>
       </div>
 
@@ -1185,8 +1135,8 @@
         <div class="promise">
           <span class="promise-icon"><svg class="ic i20" aria-hidden="true"><use href="#i-bike"/></svg></span>
           <div>
-            <h4>Live rider tracking</h4>
-            <p>Know exactly where your food is at every moment.</p>
+            <h4>Delivery updates</h4>
+            <p>Ask for an order update on WhatsApp.</p>
           </div>
         </div>
       </div>
@@ -1201,27 +1151,14 @@
 
         <div class="app-grid">
           <div>
-            <p class="app-badge"><svg class="ic i14" aria-hidden="true"><use href="#i-phone"/></svg> iOS &amp; Android</p>
-            <h2>The whole city's kitchen, in your pocket.</h2>
-            <p class="app-copy">
-              Save your favourites, reorder in one tap and unlock app-only deals. Free delivery
-              on your first three orders.
-            </p>
-            <div class="store-row">
-              <button type="button" class="store-btn">
-                <small>Download on the</small>
-                <strong>App Store</strong>
-              </button>
-              <button type="button" class="store-btn">
-                <small>Get it on</small>
-                <strong>Google Play</strong>
-              </button>
-            </div>
+            <h2>Explore the full menu</h2>
+            <p class="app-copy">Browse Pakistani favourites and place your order on WhatsApp.</p>
+            <a class="promo-link" href="#menu">View menu</a>
           </div>
 
           <div class="phone">
             <div class="frame">
-              <img src="src/assets/pk-prawns.jpg" alt="Mealio_Bite Bliss app preview" width="320" height="420" loading="lazy">
+              <img src="src/assets/pk-prawns.jpg" alt="Jhinga masala prawns" width="320" height="420" loading="lazy">
             </div>
           </div>
         </div>
@@ -1250,30 +1187,18 @@
     <div class="footer-col">
       <h4>Discover</h4>
       <ul>
-        <li><a href="#menu">Biryani</a></li>
-        <li><a href="#menu">Karahi &amp; Handi</a></li>
-        <li><a href="#menu">Karachi Seafood</a></li>
-        <li><a href="#menu">Fast Food</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h4>Company</h4>
-      <ul>
-        <li><a href="#menu">About</a></li>
-        <li><a href="#menu">Careers</a></li>
-        <li><a href="#menu">Franchise</a></li>
-        <li><a href="#menu">Halal certification</a></li>
+        <li><a href="#desi-menu">Biryani</a></li>
+        <li><a href="#desi-menu">Karahi &amp; Handi</a></li>
+        <li><a href="#seafood-menu">Karachi Seafood</a></li>
+        <li><a href="#fast-food-menu">Fast Food</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
       <h4>Help</h4>
       <ul>
-        <li><a href="#menu">Support</a></li>
-        <li><a href="#menu">Partner with us</a></li>
-        <li><a href="#menu">Rider jobs</a></li>
-        <li><a href="#menu">Privacy</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#delivery-address">Check delivery</a></li>
       </ul>
     </div>
   </div>
@@ -1291,62 +1216,24 @@
   <span>Order on WhatsApp</span>
 </a>
 
-<div class="overlay" id="signin" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="signin-title">
-    <div class="modal-head">
-      <div>
-        <h3 id="signin-title">Sign in to Mealio_Bite Bliss</h3>
-        <p>Save your address &amp; reorder in one tap.</p>
-      </div>
-      <button type="button" class="modal-close" aria-label="Close">
-        <svg class="ic i20" aria-hidden="true"><use href="#i-x"/></svg>
-      </button>
-    </div>
-    <form>
-      <input type="tel" placeholder="03xx xxxxxxx" aria-label="Phone number">
-      <input type="password" placeholder="Password" aria-label="Password">
-      <button type="submit" class="btn btn-block">Sign in</button>
-    </form>
-    <p class="modal-foot">
-      Or
-      <a href="https://wa.me/923001234567?text=Hi!%20I%20want%20to%20order%20from%20Mealio_Bite%20Bliss." target="_blank" rel="noopener noreferrer">order directly on WhatsApp</a>
-    </p>
-  </div>
-</div>
-
 <script>
-  // Sign-in dialog — open from the header, close via backdrop, button or Escape.
-  var overlay = document.getElementById("signin");
-  var closeBtn = overlay.querySelector(".modal-close");
-  var firstInput = overlay.querySelector("input");
+  const addressForm = document.getElementById("delivery-address");
+  const addressInput = addressForm.elements.namedItem("address");
 
-  function openSignin() {
-    overlay.hidden = false;
-    document.body.classList.add("locked");
-    firstInput.focus();
-  }
+  addressInput.addEventListener("input", () => addressInput.setCustomValidity(""));
+  addressForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  function closeSignin() {
-    overlay.hidden = true;
-    document.body.classList.remove("locked");
-  }
+    const address = addressInput.value.trim();
+    if (!address) {
+      addressInput.setCustomValidity("Enter your delivery address.");
+      addressInput.reportValidity();
+      return;
+    }
 
-  document.querySelectorAll("[data-signin]").forEach(function (el) {
-    el.addEventListener("click", openSignin);
-  });
-  closeBtn.addEventListener("click", closeSignin);
-  overlay.addEventListener("click", function (e) {
-    if (e.target === overlay) closeSignin();
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !overlay.hidden) closeSignin();
-  });
-
-  // The forms on this page are placeholders — don't let them navigate anywhere.
-  document.querySelectorAll("form").forEach(function (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-    });
+    const number = "923001234567";
+    const message = "Assalam o Alaikum! Do you deliver to this address? " + address;
+    window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
